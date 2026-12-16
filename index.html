@@ -1,73 +1,92 @@
 <!DOCTYPE html>
-<html lang="no"><head><meta charset="utf-8"><title>UV-Padel – padelhall i førsteperson</title>
+<html lang="no"><head><meta charset="utf-8"><title>Padelhallen – padel i førsteperson</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="UV-Padel: padel i førsteperson i en hall med tre baner, perfekt timing, energi og pizzalounge. 2 mot 2 og multiplayer rett i nettleseren.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23e8ff3a'/%3E%3Cpath d='M12 38Q50 62 88 38M12 62Q50 38 88 62' stroke='%238a2be2' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<meta name="description" content="Padelhallen: padel i førsteperson i en hall med tre baner og pizzalounge. 1 mot 1 og 2 mot 2, med opptil fire spillere online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23d6e43a'/%3E%3Cpath d='M12 38Q50 62 88 38M12 62Q50 38 88 62' stroke='%23fff' stroke-width='5' fill='none'/%3E%3C/svg%3E">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-:root{--y:#e8ff3a;--p:#8a2be2}
-html,body{margin:0;height:100%;background:#0a0618;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff}
+:root{--bg:#171a21;--line:#2e3340;--tx:#e9eaee;--mu:#98a0ae;--ac:#f0b429}
+html,body{margin:0;height:100%;background:#0d0e12;overflow:hidden;font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx)}
 body{display:flex;align-items:center;justify-content:center}
 #wrap{position:relative;width:min(100vw,160vh);aspect-ratio:8/5;overflow:hidden}
 canvas{width:100%;height:100%;display:block}
-#menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:3%;background:rgba(6,2,20,.35);overflow:auto}
-.card{width:min(600px,94%);box-sizing:border-box;background:rgba(10,5,28,.93);border:1px solid #5b2bb5;border-radius:18px;padding:16px 24px;box-shadow:0 0 40px #8a2be266;margin:auto}
-h1{margin:0;font-size:40px;color:var(--y);text-shadow:0 0 18px var(--y)}
-.sub{color:#c9b3ff;font-size:14px}
-h2{font-size:14px;margin:10px 0 4px;color:#c9b3ff;font-weight:600}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-button.o{flex:1 1 130px;padding:8px 12px;border-radius:10px;border:1px solid #5b2bb5;background:#1a0e3d;color:#fff;font-family:inherit;font-size:15px;cursor:pointer;text-align:left}
-button.o small{display:block;color:#b9a6e8;font-size:12px;margin-top:2px}
-button.o.on{background:var(--y);color:#1a1030;border-color:var(--y)}
-button.o.on small{color:#3b3a10}
-button.go,button.sm{margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:var(--p);color:#fff;font-family:inherit;font-weight:700;font-size:19px;cursor:pointer}
-button.sm{width:auto;margin:6px 6px 6px 0;padding:8px 14px;font-size:14px}
-input,textarea{width:100%;background:#0e0726;color:#fff;border:1px solid #5b2bb5;border-radius:8px;box-sizing:border-box;font-family:inherit}
-input{padding:9px;font-size:18px;letter-spacing:3px;text-transform:uppercase}
-textarea{height:56px;font:11px monospace}
-.keys{margin-top:10px;font-size:12px;color:#9d8bd0;line-height:1.55}
-#home{position:absolute;left:50%;transform:translateX(-50%);top:8px;padding:5px 14px;border-radius:10px;border:1px solid #5b2bb5;background:rgba(10,5,28,.7);color:#fff;font-family:inherit;cursor:pointer}
+#menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:3%;background:rgba(8,9,12,.3);overflow:auto}
+.card{width:min(540px,94%);box-sizing:border-box;background:rgba(23,26,33,.97);border:1px solid var(--line);border-radius:3px;padding:16px 20px;margin:auto 0}
+h1{margin:0;font-size:24px;font-weight:700}
+.sub{color:var(--mu);font-size:13px;margin-top:2px}
+h2{font-size:11px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.9px;margin:14px 0 5px}
+.list{border:1px solid var(--line)}
+.list button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;color:var(--tx);padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.list button:last-child{border-bottom:0}
+.list button small{color:var(--mu);margin-left:8px;font-size:12px}
+.list button.on{background:#232733;border-left-color:var(--ac)}
+.set{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;margin-top:8px}
+.set label{color:var(--mu);font-size:13px}
+.seg{display:flex}
+.seg button{flex:1;padding:7px 4px;background:transparent;border:1px solid var(--line);margin-left:-1px;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.seg button:first-child{margin-left:0;border-radius:3px 0 0 3px}.seg button:last-child{border-radius:0 3px 3px 0}
+.seg button.on{background:var(--ac);border-color:var(--ac);color:#1a1405}
+button.go{margin-top:14px;width:100%;padding:11px;border:0;border-radius:2px;background:var(--ac);color:#1a1405;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+button.ghost{margin-top:8px;padding:6px 12px;background:transparent;border:1px solid var(--line);color:var(--mu);font:inherit;font-size:13px;cursor:pointer;border-radius:0}
+button.ghost:hover{color:var(--tx)}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:12px}
+td{border-top:1px solid var(--line);padding:4px 6px;vertical-align:top}td:first-child{white-space:nowrap;color:var(--ac);width:1%}
+input,textarea{width:100%;background:#0f1116;color:var(--tx);border:1px solid var(--line);border-radius:0;box-sizing:border-box;font-family:inherit}
+input{padding:8px;font-size:16px;letter-spacing:2px;text-transform:uppercase}
+textarea{height:52px;font:11px monospace}
+#home{position:absolute;left:50%;transform:translateX(-50%);top:8px;padding:4px 12px;border:1px solid var(--line);background:rgba(23,26,33,.8);color:var(--tx);font-family:inherit;font-size:13px;cursor:pointer;border-radius:2px}
 [hidden]{display:none!important}
-#st{color:#ffd24a;font-size:14px;min-height:18px;margin-top:6px}
-#room{font-size:30px;letter-spacing:6px;color:var(--y);font-weight:800}
-details{margin-top:8px;color:#c9b3ff;font-size:13px}
+#st{color:var(--ac);font-size:13px;min-height:16px;margin-top:8px}
+#room{font-size:26px;letter-spacing:5px;font-weight:700;margin-left:10px}
+#lob{font-size:13px;color:var(--mu);margin-top:6px}
+details{margin-top:8px;color:var(--mu);font-size:12px}
+.row{display:flex;gap:8px;align-items:center}
+.row button.ghost{margin-top:0}
 </style></head><body><div id="wrap"><canvas id="c" width="960" height="600"></canvas>
 <div id="menu">
 <div class="card" id="pMain">
-<h1>UV-Padel</h1><div class="sub">Du starter i pizzaloungen · padelhall med tre baner · førsteperson · multiplayer</div>
-<h2>Hva vil du spille?</h2>
-<div class="row">
+<h1>Padelhallen</h1><div class="sub">Du starter i pizzaloungen. Gå til banen når du er klar.</div>
+<h2>Spill</h2>
+<div class="list">
 <button class="o on" data-k="mode" data-v="2v2">2 mot 2<small>Du og AI-makker mot to AI</small></button>
 <button class="o" data-k="mode" data-v="1v1">1 mot 1<small>Mot én AI</small></button>
 <button class="o" data-k="mode" data-v="tr">Trening<small>Ballmaskin, tell treff på rad</small></button>
-<button class="o" data-k="mode" data-v="mp">Multiplayer 2 mot 2<small>Med eller mot en venn</small></button></div>
-<h2>Tidspunkt</h2>
-<div class="row">
-<button class="o" data-k="time" data-v="day">Dagslys</button>
-<button class="o" data-k="time" data-v="uv">UV-kveld</button>
-<button class="o on" data-k="time" data-v="auto">Auto<small>Kveld fra 19:00</small></button></div>
-<h2>Spill til</h2>
-<div class="row"><button class="o" data-k="pts" data-v="5">5 poeng</button><button class="o on" data-k="pts" data-v="7">7 poeng</button><button class="o" data-k="pts" data-v="11">11 poeng</button></div>
-<h2>AI-nivå</h2>
-<div class="row"><button class="o" data-k="ai" data-v="0">Lett</button><button class="o on" data-k="ai" data-v="1">Middels</button><button class="o" data-k="ai" data-v="2">Vanskelig</button></div>
+<button class="o" data-k="mode" data-v="mp">Online med venner<small>Opptil 4 spillere, eller 1 mot 1</small></button></div>
+<div class="set"><label>Belysning</label><div class="seg"><button class="o on" data-k="time" data-v="day">Dag</button><button class="o" data-k="time" data-v="uv">Kveld (UV)</button><button class="o" data-k="time" data-v="auto">Skifter</button></div></div>
+<div class="set"><label>Spill til</label><div class="seg"><button class="o" data-k="pts" data-v="5">5</button><button class="o on" data-k="pts" data-v="7">7</button><button class="o" data-k="pts" data-v="11">11</button></div></div>
+<div class="set"><label>AI-nivå</label><div class="seg"><button class="o" data-k="ai" data-v="0">Lett</button><button class="o on" data-k="ai" data-v="1">Middels</button><button class="o" data-k="ai" data-v="2">Vanskelig</button></div></div>
 <button class="go" id="go">Start</button>
-<div class="keys"><b>Kun tastatur og touchpad:</b> WASD gå · Shift sprint · piltaster sikter (venstre/høyre og kort/langt) · <b>Space</b> (eller klikk) slår, treff når streken er i det grønne · 1/2/3 drive, lob, slice · E sitter/reiser deg i loungen · Space tar pizza når du sitter · <b>O</b> bytter mellom at blikket følger ballen og fritt blikk (J/L/I/K snur hodet) · T teleporterer mellom lounge og bane · N dag/natt. Alle starter i loungen, så gå til banen (utenfor banen går du i blikkretningen).</div>
+<button class="ghost" id="kb">Kontroller</button>
+<div id="keys" hidden><table>
+<tr><td>W A S D</td><td>Gå. På banen med blikket på ballen følger retningene banen, ellers går du i blikkretningen</td></tr>
+<tr><td>Shift</td><td>Sprint</td></tr>
+<tr><td>Piltaster</td><td>Sikt: venstre/høyre og kort/langt</td></tr>
+<tr><td>Space / klikk</td><td>Kast ballen (serve) og slå. Treff når streken er i det grønne</td></tr>
+<tr><td>1 2 3 (Q)</td><td>Drive, lob, slice</td></tr>
+<tr><td>O</td><td>Blikket følger ballen / fritt blikk</td></tr>
+<tr><td>J L I K</td><td>Snu hodet i fritt blikk og utenfor banen</td></tr>
+<tr><td>E</td><td>Sitt ned / reis deg i loungen</td></tr>
+<tr><td>Space (sittende)</td><td>Ta et pizzastykke. Det tar tid å spise det</td></tr>
+<tr><td>T</td><td>Teleporter mellom lounge og bane</td></tr>
+<tr><td>N</td><td>Dag / kveld</td></tr></table></div>
 </div>
 <div class="card" id="pMP" hidden>
-<h1 style="font-size:30px">Multiplayer</h1>
-<div class="sub">Vennen din kan spille sammen med deg eller mot deg. Resten fylles av AI.</div>
-<h2>Vennen din spiller som</h2>
-<div class="row"><button class="o on" data-k="guest" data-v="1">Makker<small>Samme lag</small></button><button class="o" data-k="guest" data-v="2">Motstander<small>Mot hverandre</small></button></div>
-<h2>Enklest: romkode</h2>
-<div class="row" style="align-items:center"><button class="sm" id="bRoom">Lag rom</button><span id="room"></span></div>
-<div class="row" style="margin-top:6px"><input id="jCode" placeholder="KODE" maxlength="8" style="flex:1"><button class="sm" id="bJoinRoom">Bli med</button></div>
-<details><summary>Uten server: bytt koder manuelt</summary>
-<div class="row"><button class="sm" id="bHost">Jeg lager spillet</button><button class="sm" id="bJoin">Jeg blir med</button></div>
-<div id="mpHost" hidden><h2>1. Send denne koden til vennen din</h2><textarea id="hOut" readonly></textarea><h2>2. Lim inn svarkoden</h2><textarea id="hIn"></textarea><button class="sm" id="hGo">Koble til</button></div>
-<div id="mpJoin" hidden><h2>1. Lim inn koden fra verten</h2><textarea id="jIn"></textarea><button class="sm" id="jGo">Lag svarkode</button><h2>2. Send svarkoden tilbake</h2><textarea id="jOut" readonly></textarea></div>
+<h1>Online</h1><div class="sub">Spill med opptil tre venner. Resten fylles av AI.</div>
+<div class="set"><label>Spilleform</label><div class="seg"><button class="o on" data-k="mpm" data-v="2v2">2 mot 2</button><button class="o" data-k="mpm" data-v="1v1">1 mot 1</button></div></div>
+<div class="set"><label>Første venn</label><div class="seg"><button class="o on" data-k="guest" data-v="1">Makker</button><button class="o" data-k="guest" data-v="2">Motstander</button></div></div>
+<h2>Lag et rom</h2>
+<div class="row"><button class="ghost" id="bRoom">Lag rom</button><span id="room"></span></div>
+<div id="lob"></div>
+<button class="go" id="bStart" hidden>Start spillet</button>
+<h2>Eller bli med</h2>
+<div class="row"><input id="jCode" placeholder="Romkode" maxlength="8"><button class="ghost" id="bJoinRoom">Bli med</button></div>
+<details><summary>Uten server (kun én venn): bytt koder manuelt</summary>
+<div class="row" style="margin-top:6px"><button class="ghost" id="bHost">Jeg lager spillet</button><button class="ghost" id="bJoin">Jeg blir med</button></div>
+<div id="mpHost" hidden><h2>1. Send denne koden</h2><textarea id="hOut" readonly></textarea><h2>2. Lim inn svarkoden</h2><textarea id="hIn"></textarea><button class="ghost" id="hGo" style="margin-top:6px">Koble til</button></div>
+<div id="mpJoin" hidden><h2>1. Lim inn koden fra verten</h2><textarea id="jIn"></textarea><button class="ghost" id="jGo" style="margin-top:6px">Lag svarkode</button><h2>2. Send svarkoden tilbake</h2><textarea id="jOut" readonly></textarea></div>
 </details>
 <div id="st"></div>
-<button class="sm" id="back" style="background:#1a0e3d;border:1px solid #5b2bb5">Tilbake</button>
+<button class="ghost" id="back">Tilbake</button>
 </div></div>
 <button id="home" hidden>Meny</button></div>
 <script>
@@ -106,13 +125,17 @@ function tt(s,x,y,sz,c,al,wt){g.font=`${wt||600} ${sz}px "Trebuchet MS","Segoe U
 let nm=0;const C=(d,n,a=1)=>`rgba(${d.map((v,i)=>$.round(v+(n[i]-v)*nm)).join()},${a})`;
 // ---------- tilstand ----------
 let mode='menu',st='serve',nmT=1,manual=1,clock=1050,score=[0,0],srv=0,msg=null,K={},last=0,T=0,dd=0,trail=[],hitFx=null,pop=null,SL=null;
-let PL=[],my=0,cfg={mode:'demo',ai:1,pts:7,time:'auto'},net=null,pc=null,peer=null,gIdx=1,rsC=0,telC=0,svc=[0,0],rally=0,best=0,snapT=0,inT=0,sel={mode:'2v2',time:'auto',pts:7,ai:1,guest:1};
+let PL=[],my=0,cfg={mode:'demo',ai:1,pts:7,time:'auto'},net=null,pc=null,peer=null,gIdx=1,rsC=0,telC=0,svc=[0,0],rally=0,best=0,snapT=0,inT=0,sel={mode:'2v2',time:'day',pts:7,ai:1,guest:1,mpm:'2v2'};
 const B={x:5,y:2,z:1,vx:0,vy:0,vz:0,s:0,held:1},R={last:-1,b:0,srv:0,sp:0,serving:1,faults:0,toss:0};
 const GUEST=()=>net&&net.role==='guest';
 function mk(id,team,name){return{id,team,name,human:0,x:5,y:team?19:1,vx:0,vy:0,ph:0,ang:.1,by:team?$.PI:0,hy:team?$.PI:0,hp:-.1,en:100,shot:0,ax:0,ad:.6,sit:-1,free:0,eatT:9,eatCd:0,
  sw:{t:-1,e:9,gw:.1,done:1,from:.1,hum:0,pend:null},cool:0,tx:5,ty:5,pt:0,sv:0,rin:null,tang:.1,say:'',sayT:0,seen:-1,rt:0,ex:0,ey:0,reach:1.25,callR:-1,tiredSaid:0}}
-function roster(m,gi){const a=m==='1v1'||m==='tr'?[mk(0,0,'Du'),mk(1,1,m==='tr'?'Ballmaskin':'Kari')]:[mk(0,0,'Du'),mk(1,0,'Ola'),mk(2,1,'Kari'),mk(3,1,'Mia')];
- if(m!=='demo')a[0].human=1;if(m==='mp'&&gi)a[gi].human=1;return a}
+function roster(m,hs){
+ const duo=m==='1v1'||m==='tr'||(m==='mp'&&cfg.mpm==='1v1');
+ const a=duo?[mk(0,0,'Du'),mk(1,1,m==='tr'?'Ballmaskin':'Kari')]:[mk(0,0,'Du'),mk(1,0,'Ola'),mk(2,1,'Kari'),mk(3,1,'Mia')];
+ if(m!=='demo')a[0].human=1;
+ if(m==='mp'){(hs||[]).forEach(i=>{if(a[i])a[i].human=1});a.forEach(p=>{if(p.human)p.name='Spiller '+(p.id+1)})}
+ return a}
 // ---------- fysikk ----------
 function stepBall(b,dt,ev){
  if(b.held)return;
@@ -206,7 +229,7 @@ function press(p){
 }
 function doToss(p){const sp=sweet(p);B.held=0;B.x=sp[0];B.y=sp[1];B.z=.95;B.vx=B.vy=0;B.vz=4.6;B.s=0;R.toss=1}
 function contact(p){
- const s=p.sw,mine=p.id===my,tell=o=>{if(mine)pop=o;else send({t:'pop',o})};
+ const s=p.sw,mine=p.id===my,tell=o=>{if(mine)pop=o;else sendTo(connOf(p),{t:'pop',o})};
  if(!canHit(p,1.9)){tell({t:'Bom!',c:'#ff6a6a',l:.9});return}
  const e=$.abs(s.e),q0=e<=s.gw?1:e<=s.gw*2.2?.6:.25,q=q0*($.hypot(B.x-p.x,B.y-p.y)>1.5?.7:1),sh=p.shot,sm=B.z>2&&sh===0;
  const pw=(sm?1:[.72,.5,.5][sh])*(.72+.28*q),a=aimT(p),err=(1.4-1.3*q)*(1.2-.5*cl(p.en/50,0,1));
@@ -215,6 +238,7 @@ function contact(p){
 }
 function swUpd(p,dt){
  const s=p.sw;p.eatT+=dt;p.eatCd-=dt;
+ if(p.human&&!GUEST()&&p.eatT<EAT+.5)BITES.forEach((bt,i)=>{if(p.eatT-dt<bt&&p.eatT>=bt){p.en=$.min(100,p.en+10/3+(i===2?(p.bonus||0):0));if(i===2)p.bonus=0}});
  if(s.t>=0){s.t+=dt;const t=s.t;
   if(t<.05)p.ang=s.from+(-1.3-s.from)*(t/.05);
   else if(t<.2){const u=(t-.05)/.15;p.ang=-1.3+2.5*(1-(1-u)*(1-u))}
@@ -224,21 +248,22 @@ function swUpd(p,dt){
  }else p.ang+=(.1-p.ang)*$.min(1,6*dt);
 }
 // ---------- lounge ----------
+const EAT=3.8,BITES=[1.4,2.3,3.2];
 function eat(p){
  const s=SEATS[p.sit],tb=TBL[s.tb];if(p.eatCd>0||!tb.sl.some(v=>v))return;
- tb.sl[tb.sl.indexOf(1)]=0;p.eatCd=1;p.eatT=0;p.en=$.min(100,p.en+10);
- if(!tb.sl.some(v=>v)){tb.rt=6;p.en=$.min(100,p.en+50);msg={a:(p.id===my?'Du':p.name)+' tok siste stykket!',b:'+50 bonusenergi',l:2.6}}
+ tb.sl[tb.sl.indexOf(1)]=0;p.eatCd=EAT;p.eatT=0;p.bonus=0;
+ if(!tb.sl.some(v=>v)){tb.rt=25;p.bonus=50;msg={a:(p.id===my?'Du':p.name)+' tok siste stykket!',b:'+50 bonusenergi når det er spist opp',l:2.6}}
 }
 function trySit(p){
  let bi=-1,bd=2.4;SEATS.forEach((s,i)=>{if(PL.some(q=>q.sit===i)||BP.some(q=>q.sit===i))return;const d=$.hypot(s.x-p.x,s.y-p.y);if(d<bd){bd=d;bi=i}});
  if(bi>=0){p.sit=bi;p.x=SEATS[bi].x;p.y=SEATS[bi].y;p.vx=p.vy=0}
 }
-function standUp(p){const s=SEATS[p.sit],t=TBL[s.tb];p.sit=-1;p.x=t.x+(s.x<t.x?-1.9:1.9);p.y=s.y;p.vx=p.vy=0}
+function standUp(p){const s=SEATS[p.sit],t=TBL[s.tb];p.sit=-1;p.eatT=9;p.eatCd=0;p.bonus=0;p.x=t.x+(s.x<t.x?-1.9:1.9);p.y=s.y;p.vx=p.vy=0}
 function loungeUpd(dt){
  TBL.forEach(t=>{if(t.rt>0){t.rt-=dt;if(t.rt<=0)t.sl.fill(1)}});
  BP.forEach(b=>{const s=SEATS[b.sit],tb=TBL[s.tb],left=tb.sl.reduce((a,v)=>a+v,0);b.eatT+=dt;b.w-=dt;
   if(left===1&&!b.l1){b.l1=1;b.w=rnd(.5,1.8)}if(left>1)b.l1=0;
-  if(left&&b.w<=0){tb.sl[tb.sl.indexOf(1)]=0;b.eatT=0;b.w=rnd(1.6,3.4);if(left===1){tb.rt=6;msg={a:b.name+' tok siste stykket',b:'Hurtig!',l:2}}}
+  if(left&&b.w<=0&&b.eatT>=EAT){tb.sl[tb.sl.indexOf(1)]=0;b.eatT=0;b.w=rnd(4.5,8);if(left===1){tb.rt=25;msg={a:b.name+' tok siste stykket',b:'Hurtig!',l:2}}}
   b.hy=ad(0);b.hy=$.atan2(tb.x-b.x,tb.y-b.y)+$.sin(T*.4+b.id)*.5;b.hp=-.4;
   if($.random()<.0006)say(b,pick(['Mmm, pizza!','Bra spilt!','Skal du ha et stykke?']))});
 }
@@ -362,8 +387,9 @@ function person(p){
  });
  let hR,hL;const court=onCourt(p)||swg;
  if(sit){
-  if(p.eatT<1.1){const u=p.eatT/1.1,tb=TBL[SEATS[p.sit].tb],m=[head[0]+fx*.12,head[1]+fy*.12,head[2]-.07],s=$.sin(u*$.PI);hR=[tb.x+(m[0]-tb.x)*s,tb.y+(m[1]-tb.y)*s,.55+(m[2]-.55)*s]}
-  else hR=[P0[0]+fx*.28+rx*.22,P0[1]+fy*.28+ry*.22,.65];
+  const lap=[P0[0]+fx*.28+rx*.22,P0[1]+fy*.28+ry*.22,.65],t=p.eatT;hR=lap;
+  if(t<EAT){const tb=TBL[SEATS[p.sit].tb],pz=[tb.x,tb.y,.55],m=[head[0]+fx*.12,head[1]+fy*.12,head[2]-.07],mix=(u,v,k)=>[u[0]+(v[0]-u[0])*k,u[1]+(v[1]-u[1])*k,u[2]+(v[2]-u[2])*k];
+   if(t<.3)hR=mix(lap,pz,t/.3);else if(t<.6)hR=mix(pz,m,(t-.3)/.3);else if(t<3.3){const o=.05*(.5+.5*$.sin((t-.6)*3));hR=[m[0]+fx*o,m[1]+fy*o,m[2]-o*.5]}else hR=mix(m,lap,$.min(1,(t-3.3)/.5))}
   hL=[P0[0]+fx*.28-rx*.22,P0[1]+fy*.28-ry*.22,.65];
  }else{
   hR=[p.x+rx*(.38*$.cos(a*.8)+.12)+fx*(.55*$.sin(a)+.15),p.y+ry*(.38*$.cos(a*.8)+.12)+fy*(.55*$.sin(a)+.15),1+.15*$.cos(a*.8)-.15*$.max(0,$.sin(a))];
@@ -382,7 +408,7 @@ function person(p){
    if(!h0||!h1||!c||!t)return;ln(h0[0],h0[1],h1[0],h1[1],.04*h0[2],'#2a2a2a');
    g.save();g.shadowColor='#ff3df2';g.shadowBlur=nm*12;g.translate(c[0],c[1]);g.rotate($.atan2(t[1]-c[1],t[0]-c[0])+$.PI/2);
    g.fillStyle='rgba(255,255,255,.22)';g.strokeStyle=nm>.3?'#ff6df5':'#222';g.lineWidth=.035*c[2];g.beginPath();g.ellipse(0,0,.14*c[2],.19*c[2],0,0,7);g.fill();g.stroke();g.restore()}])}
- if(sit&&p.eatT<1.1)prims.push([dep(hR)-.05,()=>{const q=P(...hR);if(q){g.fillStyle='#f6b73c';g.strokeStyle='#c97a2b';g.lineWidth=2;g.beginPath();g.moveTo(q[0],q[1]-.05*q[2]);g.lineTo(q[0]-.05*q[2],q[1]+.05*q[2]);g.lineTo(q[0]+.05*q[2],q[1]+.05*q[2]);g.closePath();g.fill();g.stroke()}}]);
+ if(sit&&p.eatT>=.25&&p.eatT<3.3)prims.push([dep(hR)-.05,()=>{const q=P(...hR);if(q){const z=q[2]*.055*(1-.27*BITES.filter(x=>p.eatT>=x).length);g.fillStyle='#f6b73c';g.strokeStyle='#c97a2b';g.lineWidth=2;g.beginPath();g.moveTo(q[0],q[1]-z);g.lineTo(q[0]-z,q[1]+z);g.lineTo(q[0]+z,q[1]+z);g.closePath();g.fill();g.stroke()}}]);
  prims.push([dep(head),()=>drawHead(p,head,skin,hair)]);
  const f=P(p.x,p.y,0);if(f){const dist=$.hypot(p.x-cam.x,p.y-cam.y),fl=cl(cam.z/(dist+.1),.05,1);el(f[0],f[1],.45*f[2],.45*f[2]*fl,`rgba(0,0,0,${.3-.15*nm})`)}
  prims.sort((u,v)=>v[0]-u[0]).forEach(o=>o[1]());
@@ -394,8 +420,9 @@ function drawHead(p,head,skin,hair){
  if(fc>-.2){g.ellipse(q[0],q[1]-r*.05,r*1.05,r*1.1,0,$.PI,0);g.fill();
   if(fc>0){const bp=P(B.x,B.y,B.z)||[q[0],q[1]+1,1],gx=bp[0]-q[0],gy=bp[1]-q[1],gm=$.hypot(gx,gy)||1,ox=side*r*.75,oy=-p.hp*r*.5+r*.1,sp=r*.38*cl(fc*1.4,0,1),bl=(T+p.id*1.3)%4<.13;
    for(const sd of[-1,1]){const ex=q[0]+ox+sd*sp,ey=q[1]+oy;if(bl)ln(ex-r*.15,ey,ex+r*.15,ey,1.5,'#222');else{el(ex,ey,r*.2,r*.17,'#fff');el(ex+gx/gm*r*.08,ey+gy/gm*r*.06,r*.1,r*.1,'#111')}}
-   g.strokeStyle='#7a3a2a';g.lineWidth=1.5;g.beginPath();if(p.sit>=0&&p.eatT<.9)g.ellipse(q[0]+ox,q[1]+r*.5,r*.15,r*.12,0,0,7);else g.arc(q[0]+ox*.9,q[1]+r*.35,r*.28*fc,.25,$.PI-.25);g.stroke()}}
+   g.strokeStyle='#7a3a2a';g.lineWidth=1.5;g.beginPath();if(p.sit>=0&&p.eatT>.9&&p.eatT<EAT&&$.sin(p.eatT*9)>0)g.ellipse(q[0]+ox,q[1]+r*.5,r*.15,r*.12,0,0,7);else g.arc(q[0]+ox*.9,q[1]+r*.35,r*.28*fc,.25,$.PI-.25);g.stroke()}}
  else{g.ellipse(q[0],q[1],r*1.04,r*1.1,0,0,7);g.fill()}
+ if(p.human&&p.id!==my&&cfg.mode==='mp'){g.font='600 12px system-ui,sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(p.name,q[0],q[1]-r-8);g.fillStyle='#fff';g.fillText(p.name,q[0],q[1]-r-8)}
  if(p.sayT>0&&p.say){g.font='600 14px "Trebuchet MS",system-ui,sans-serif';const tw=g.measureText(p.say).width+16,bx=q[0]-tw/2,by=q[1]-r-38;g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.roundRect(bx,by,tw,24,10);g.fill();tt(p.say,q[0],by+17,14,'#1a1030','center')}
 }
 // ---------- hall, baner, lounge ----------
@@ -484,8 +511,10 @@ function fpRacket(L){
  g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;for(let i=-40;i<=40;i+=16){g.beginPath();g.moveTo(i,-50);g.lineTo(i,50);g.stroke()}g.restore();
 }
 function fpEat(L){
- if(L.eatT>=1.1)return;const u=L.eatT/1.1,s=$.sin(u*$.PI),x=W*.7-W*.2*s,y=H*(1.05-.55*s);
- ln(W*.85,H+30,x,y,44,'#e9b890');g.fillStyle='#f6b73c';g.strokeStyle='#c97a2b';g.lineWidth=4;g.beginPath();g.moveTo(x,y-90);g.lineTo(x-55,y+40);g.lineTo(x+55,y+40);g.closePath();g.fill();g.stroke();el(x-8,y-10,13,13,'#b8321f');el(x+14,y+16,13,13,'#b8321f');
+ const t=L.eatT;if(t>=3.5)return;
+ const s=t<.5?t/.5:t<3?1:1-(t-3)/.5,k=1-.27*BITES.filter(x=>t>=x).length,x=W*.78-W*.28*s,y=H*(1.1-.58*s)+(t>.8&&t<3.2?5*$.sin(t*6):0);
+ ln(W*.88,H+30,x,y+20,44,'#e9b890');
+ if(t<3.3){g.fillStyle='#f6b73c';g.strokeStyle='#c97a2b';g.lineWidth=4;g.beginPath();g.moveTo(x,y-90*k);g.lineTo(x-55*k,y+40*k);g.lineTo(x+55*k,y+40*k);g.closePath();g.fill();g.stroke();el(x-8*k,y-10*k,13*k,13*k,'#b8321f');el(x+14*k,y+16*k,13*k,13*k,'#b8321f')}
 }
 function draw(){
  const L=PL[my];
@@ -533,7 +562,7 @@ function hud(L){
   ['1 Drive','2 Lob','3 Slice'].forEach((s,i)=>{const x=W-296+i*98,y=H-60;g.fillStyle=i===L.shot?'#e8ff3a':'rgba(10,6,30,.62)';g.beginPath();g.roundRect(x,y,90,36,10);g.fill();tt(s,x+45,y+24,15,i===L.shot?'#1a1030':'#fff','center')});
   const tx=aimT(L);tt(`Sikte: ${L.ax<-.15?'venstre':L.ax>.15?'høyre':'midten'} · ${L.ad>.66?'langt':L.ad>.33?'middels':'kort'}`,W-296,H-72,14,'rgba(255,255,255,.8)')}
  let hint='';
- if(L.sit>=0)hint='Space: ta pizza (10 energi, siste stykke +50) · E eller gå for å reise deg';
+ if(L.sit>=0)hint=L.eatCd>0?'Spiser … (litt energi for hver bit)':'Space: ta pizza (10 energi, siste stykke +50) · E eller gå for å reise deg';
  else if(SEATS.some((s,i)=>$.hypot(s.x-L.x,s.y-L.y)<2.4&&!PL.some(q=>q.sit===i)&&!BP.some(q=>q.sit===i)))hint='E: sitt ned og spis pizza';
  else if(st==='serve'&&R.sp===L.id&&!R.toss&&onCourt(L))hint='Din serve: ta plass i den grønne ringen, trykk Space for å kaste ballen, og Space igjen i grønt';
  else if(st==='serve'&&!ready())hint=onCourt(L)?'Venter på de andre spillerne …':'Gå til banen gjennom en dør, eller trykk T for å teleportere';
@@ -547,31 +576,56 @@ function overVis(){
  tt(L&&L.team===win?'Laget ditt vant!':'Dere tapte',W/2,270,64,'#e8ff3a','center',900);
  tt(`${score[L.team]} – ${score[1-L.team]}`,W/2,330,36,'#fff','center');tt('Trykk Enter eller klikk for å gå til menyen',W/2,390,20,'#c9b3ff','center');
 }
-// ---------- nettverk ----------
+// ---------- nettverk: vert + opptil 3 gjester ----------
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'}]},enc=d=>btoa(JSON.stringify({type:d.type,sdp:d.sdp})),dec=s=>JSON.parse(atob(s.trim()));
-const send=o=>{if(net&&net.ch.readyState==='open')net.ch.send(JSON.stringify(o))},status=s=>E('st').textContent=s;
+const send=o=>{if(!net)return;const s=JSON.stringify(o);if(net.role==='guest'){if(net.ch.readyState==='open')net.ch.send(s)}else net.conns.forEach(c=>{if(c.ch.readyState==='open')c.ch.send(s)})};
+const sendTo=(c,o)=>{if(c&&c.ch.readyState==='open')c.ch.send(JSON.stringify(o))},connOf=p=>net&&net.conns?net.conns.find(c=>c.id===p.id):null,status=s=>E('st').textContent=s;
+const maxGuests=()=>sel.mpm==='1v1'?1:3;
+function lobby(){const n=net&&net.conns?net.conns.length:0;E('lob').textContent=n?`Spillere i rommet: ${n+1} (du og ${n} ${n===1?'venn':'venner'})`:'';E('bStart').hidden=!n}
+function hostNet(){if(!net||net.role!=='host')net={role:'host',conns:[],started:0}}
+function hostAdd(ch){hostNet();if(net.started||net.conns.length>=maxGuests()){try{ch.close()}catch(e){}return null}const c={ch,id:-1};net.conns.push(c);lobby();return c}
+function dropConn(c){
+ if(!net||net.role!=='host')return;net.conns=net.conns.filter(x=>x!==c);
+ if(net.started){const p=PL[c.id];if(p){p.human=0;if(p.sit>=0)standUp(p);msg={a:p.name+' forlot spillet',b:'AI tar over',l:2.4}}}else lobby();
+}
 function waitIce(c){return new Promise(r=>{if(c.iceGatheringState==='complete')return r();const f=()=>{if(c.iceGatheringState==='complete'){c.removeEventListener('icegatheringstatechange',f);r()}};c.addEventListener('icegatheringstatechange',f);setTimeout(r,4000)})}
-function openNet(ch,role){net={role,ch};status('Tilkoblet!');if(role==='host'){gIdx=sel.guest;send({t:'init',cfg:{...sel},gi:gIdx});begin(gIdx)}}
-function hook(ch,role){ch.onopen=()=>openNet(ch,role);ch.onmessage=e=>onMsg(JSON.parse(e.data));ch.onclose=()=>{if(net){net=null;toMenu('Forbindelsen ble brutt')}}}
-function hookPeer(c,role){const ch={readyState:'open',send:s=>c.send(s)};c.on('data',d=>onMsg(JSON.parse(d)));c.on('close',()=>{if(net){net=null;toMenu('Forbindelsen ble brutt')}});openNet(ch,role)}
+const guestOpen=ch=>{net={role:'guest',ch};status('Tilkoblet. Venter på at verten starter …')},lost=()=>{if(net){net=null;toMenu('Forbindelsen ble brutt')}};
+function hook(ch,role){
+ if(role==='host'){let cc=null;ch.onopen=()=>{cc=hostAdd(ch);status('Venn tilkoblet. Trykk «Start spillet».')};ch.onmessage=e=>onMsg(JSON.parse(e.data),cc);ch.onclose=()=>{if(cc)dropConn(cc)}}
+ else{ch.onopen=()=>guestOpen(ch);ch.onmessage=e=>onMsg(JSON.parse(e.data));ch.onclose=lost}
+}
+function hookPeer(c,role){
+ const ch={readyState:'open',send:s=>c.send(s),close:()=>c.close()};
+ if(role==='host'){const cc=hostAdd(ch);if(!cc){c.close();return}c.on('data',d=>onMsg(JSON.parse(d),cc));c.on('close',()=>dropConn(cc))}
+ else{guestOpen(ch);c.on('data',d=>onMsg(JSON.parse(d)));c.on('close',lost)}
+}
 function roomHost(){
  if(typeof Peer==='undefined')return status('Romkode krever nett (PeerJS). Bruk manuelle koder under.');
- const code=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('uvpadel-'+code);
- peer.on('open',()=>{E('room').textContent=code;status('Gi koden til vennen din og vent …')});
+ if(peer){try{peer.destroy()}catch(e){}}hostNet();
+ const code=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('padelhallen-'+code);
+ peer.on('open',()=>{E('room').textContent=code;status('Gi koden til vennene dine. Start når alle er med.')});
  peer.on('connection',c=>c.on('open',()=>hookPeer(c,'host')));peer.on('error',e=>status('Feil: '+e.type));
 }
 function roomJoin(){
  if(typeof Peer==='undefined')return status('Romkode krever nett (PeerJS). Bruk manuelle koder under.');
  const code=E('jCode').value.trim().toUpperCase();if(!code)return status('Skriv inn koden');status('Kobler til …');
- peer=new Peer();peer.on('open',()=>{const c=peer.connect('uvpadel-'+code,{reliable:true});c.on('open',()=>hookPeer(c,'guest'))});peer.on('error',e=>status(e.type==='peer-unavailable'?'Fant ikke rommet':'Feil: '+e.type));
+ peer=new Peer();peer.on('open',()=>{const c=peer.connect('padelhallen-'+code,{reliable:true});c.on('open',()=>hookPeer(c,'guest'))});peer.on('error',e=>status(e.type==='peer-unavailable'?'Fant ikke rommet':'Feil: '+e.type));
 }
-async function hostOffer(){try{status('Lager kode …');pc=new RTCPeerConnection(ICE);hook(pc.createDataChannel('g'),'host');await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);E('hOut').value=enc(pc.localDescription);status('Send koden til vennen din og lim inn svaret under.')}catch(e){status('Feil: '+e.message)}}
+async function hostOffer(){try{status('Lager kode …');hostNet();pc=new RTCPeerConnection(ICE);hook(pc.createDataChannel('g'),'host');await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);E('hOut').value=enc(pc.localDescription);status('Send koden til vennen din og lim inn svaret under.')}catch(e){status('Feil: '+e.message)}}
 async function hostAccept(){try{await pc.setRemoteDescription(dec(E('hIn').value));status('Kobler til …')}catch(e){status('Ugyldig svarkode')}}
 async function guestAnswer(){try{status('Lager svar …');pc=new RTCPeerConnection(ICE);pc.ondatachannel=e=>hook(e.channel,'guest');await pc.setRemoteDescription(dec(E('jIn').value));await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);E('jOut').value=enc(pc.localDescription);status('Send svarkoden til verten.')}catch(e){status('Ugyldig kode')}}
-function onMsg(m){
- if(m.t==='init'){gIdx=m.gi;cfg={...m.cfg};PL=roster(cfg.mode,m.gi);my=m.gi;fresh();mode='play';enter();return}
+function startHost(){
+ if(!net||net.role!=='host'||!net.conns.length)return;
+ const order=sel.mpm==='1v1'?[1]:sel.guest===2?[2,1,3]:[1,2,3];
+ net.conns.forEach((c,i)=>c.id=order[i]);net.started=1;
+ cfg={...sel,mode:'mp'};const hs=[0,...net.conns.map(c=>c.id)];
+ net.conns.forEach(c=>sendTo(c,{t:'init',cfg,gi:c.id,hs}));
+ PL=roster('mp',hs);my=0;fresh();mode='play';enter();
+}
+function onMsg(m,conn){
+ if(m.t==='init'){cfg={...m.cfg};PL=roster('mp',m.hs);my=m.gi;fresh();mode='play';enter();return}
  if(m.t==='pop'){pop=m.o;return}
- if(net&&net.role==='host'){const p=PL[gIdx];if(!p)return;
+ if(net&&net.role==='host'){const p=conn&&PL[conn.id];if(!p)return;
   if(m.t==='in')p.rin=m;
   else if(m.t==='swg'){if(m.rs===rsC&&p.sit<0){p.x=m.x;p.y=m.y}p.shot=m.shot;p.ax=m.ax;p.ad=m.ad;const s=p.sw;if(s.t<0){s.t=0;s.from=p.ang;s.done=0;s.hum=1;s.pend=null;s.e=m.e;s.gw=m.gw;p.en=$.max(0,p.en-3)}}
   else if(m.t==='toss'){if(st==='serve'&&B.held&&R.sp===p.id&&inHalf(p))doToss(p)}
@@ -600,17 +654,17 @@ function applySnap(m){
 function fresh(){score=[0,0];svc=[0,0];srv=cfg.mode==='tr'?1:0;rally=0;best=0;rsC=0;telC=0;msg=null;manual=cfg.time!=='auto'?1:0;nmT=cfg.time==='uv'?1:0;clock=cfg.time==='uv'?1260:1050;nm=nmT;
  TBL.forEach(t=>{t.sl.fill(1);t.rt=0});setServe(1,1)}
 function enter(){E('menu').style.display='none';E('home').hidden=false}
-function begin(gi){cfg={...sel};PL=roster(cfg.mode,gi);my=0;fresh();mode='play';enter()}
+function begin(){cfg={...sel};PL=roster(cfg.mode);my=0;fresh();mode='play';enter()}
 function toMenu(note){
- if(net){try{net.ch.close()}catch(e){}net=null}if(pc){try{pc.close()}catch(e){}pc=null}if(peer){try{peer.destroy()}catch(e){}peer=null}
- cfg={mode:'demo',ai:1,pts:7,time:'auto'};PL=roster('demo');my=0;fresh();manual=1;nmT=1;mode='menu';
- E('menu').style.display='flex';E('home').hidden=true;E('pMain').hidden=false;E('pMP').hidden=true;status(note||'');
+ if(net){if(net.role==='guest'){try{net.ch.close()}catch(e){}}else net.conns.forEach(c=>{try{c.ch.close()}catch(e){}});net=null}if(pc){try{pc.close()}catch(e){}pc=null}if(peer){try{peer.destroy()}catch(e){}peer=null}
+ cfg={mode:'demo',ai:1,pts:7,time:'auto'};PL=roster('demo');my=0;fresh();manual=1;nmT=0;nm=0;mode='menu';
+ E('menu').style.display='flex';E('home').hidden=true;E('pMain').hidden=false;E('pMP').hidden=true;E('room').textContent='';E('bStart').hidden=true;E('lob').textContent='';status(note||'');
 }
 document.querySelectorAll('button.o').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;sel[k]=v;
- document.querySelectorAll(`button.o[data-k=${k}]`).forEach(x=>x.classList.toggle('on',x===b));if(k==='mode')E('go').textContent=v==='mp'?'Neste: koble til venn':'Start'});
-E('go').onclick=()=>{if(sel.mode==='mp'){E('pMain').hidden=true;E('pMP').hidden=false;status('')}else begin(0)};
+ document.querySelectorAll(`button.o[data-k=${k}]`).forEach(x=>x.classList.toggle('on',x===b));if(k==='mode')E('go').textContent=v==='mp'?'Neste: online':'Start'});
+E('go').onclick=()=>{if(sel.mode==='mp'){E('pMain').hidden=true;E('pMP').hidden=false;status('')}else begin()};
 E('back').onclick=()=>{E('pMP').hidden=true;E('pMain').hidden=false};
-E('bRoom').onclick=roomHost;E('bJoinRoom').onclick=roomJoin;
+E('bStart').onclick=startHost;E('kb').onclick=()=>{E('keys').hidden=!E('keys').hidden};E('bRoom').onclick=roomHost;E('bJoinRoom').onclick=roomJoin;
 E('bHost').onclick=()=>{E('mpHost').hidden=false;E('mpJoin').hidden=true;hostOffer()};
 E('bJoin').onclick=()=>{E('mpJoin').hidden=false;E('mpHost').hidden=true};
 E('hGo').onclick=hostAccept;E('jGo').onclick=guestAnswer;E('home').onclick=()=>toMenu();
@@ -633,7 +687,7 @@ addEventListener('keyup',e=>{K[e.code]=0});
 cv.addEventListener('mousedown',()=>{if(mode==='over')toMenu();else if(mode==='play'&&PL[my])press(PL[my])});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 function loop(t){const dt=$.min(.033,(t-last)/1000||0);last=t;T+=dt;upd(dt);
- if(net&&net.role==='host'){snapT+=dt;if(snapT>=1/30){snapT=0;send(snap())}}
+ if(net&&net.role==='host'&&net.started){snapT+=dt;if(snapT>=1/30){snapT=0;send(snap())}}
  draw();requestAnimationFrame(loop)}
 toMenu();requestAnimationFrame(loop);
 </script></body></html>
