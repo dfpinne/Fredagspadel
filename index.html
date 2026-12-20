@@ -866,7 +866,7 @@ let T=0,K={},last=0,paused=false,SLd=null,ME=null,tick=0,snapT=0,inT=0,rosT=0,nm
 const UI={open:false,kind:'',dismissed:-1,ai:1,tab:'racket'},NET={role:'off',host:true,room:'',slot:0,token:'',ws:null,msg:'',tries:0,want:false,hb:null,lastPong:0,everOk:false,url:'',ready:true,rosVer:0};
 const canPause=()=>NET.role==='off'||NET.role==='host'&&hums().length<=1;
 // --- nett ---
-const DEFAULT_RELAY='';
+const DEFAULT_RELAY='https://padelhallen.onrender.com/ws';
 function relayUrl(){
  const q=QS.get('relay');if(q)return q;try{const s=localStorage.getItem('padelhallen.relay');if(s)return s}catch(e){}
  if(DEFAULT_RELAY)return DEFAULT_RELAY;
