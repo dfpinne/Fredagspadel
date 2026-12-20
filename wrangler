@@ -1,0 +1,3 @@
+cd cloudflare
+npx wrangler login      # åpner nettleseren, godkjenn
+npx wrangler deploy
